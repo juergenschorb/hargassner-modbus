@@ -152,11 +152,12 @@ class HargassnerCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         shift = 0.0
         target_max = None
         if rooms and o.get(f"{hk}_shift", True):
-            target_max = max(r[3] for r in rooms)
+            top = max(rooms, key=lambda r: r[3])
+            target_max = top[3]
             slope = (c["flow_cold"] - c["flow_warm"]) / span
             shift = (1 + slope) * (target_max - float(o.get(f"{hk}_ref_room", DEFAULT_REF_ROOM)))
             if abs(shift) >= 0.5:
-                reason += f"; Raumsoll {target_max:.1f} °C: {shift:+.1f} K".replace(".", ",")
+                reason += f"; höchstes Raumsoll {target_max:.1f} °C ({top[1]}): {shift:+.1f} K".replace(".", ",")
         curve_shifted = curve + shift
 
         lo, hi = self.limits(hk)
