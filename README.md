@@ -122,7 +122,9 @@ data:
 
 ## Tests
 
-Getestet mit einem nachgebauten Kessel (Modbus-TCP-Server in `tests/fake_boiler.py`), nicht mit einem echten Kessel:
+**Praxis:** Die Integration läuft seit November 2026 produktiv an einem Hargassner Nano-PK mit Loxone-Erweiterung. Lesen, Lebenszeichen, Vorlaufberechnung und Vorgabe der Heizkreise funktionieren dort im Alltag.
+
+**Automatische Tests:** gegen einen nachgebauten Kessel (Modbus-TCP-Server in `tests/fake_boiler.py`):
 
 ```bash
 pip install -r requirements_test.txt
