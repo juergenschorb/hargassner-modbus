@@ -6,6 +6,12 @@ Home Assistant übernimmt dabei die Rolle des Loxone Miniservers: Werte lesen, L
 
 Registerbelegung laut Hargassner-Anleitung „Zubehör Loxone“ V01.
 
+### Voraussetzung: Hargassner-Zubehör „Loxone“
+
+Einen Loxone Miniserver braucht man **nicht**. Nötig ist nur die Modbus-TCP-Schnittstelle, die Hargassner als Zubehör **„Loxone – Anbindung der Heizung in eine Smart-Home Steuerung“** anbietet (so heißt die zugehörige Bedienungsanleitung „Zubehör Loxone“). Wer sie noch nicht hat, fragt beim Hargassner-Kundendienst oder beim Heizungsinstallateur danach. Freigeschaltet wird sie über eine SD-Karte in der Kesselsteuerung (Touch-Display); danach steht im Kesselmenü bei den Heizkreisen die Einstellung „Loxone“ zur Verfügung. Eine Artikelnummer und einen Preis nennt Hargassner öffentlich nicht.
+
+Vor einem Software-Update der Kesselsteuerung beim Hargassner-Kundendienst nachfragen, ob die Loxone-Schnittstelle danach weiter funktioniert.
+
 ## Funktionen
 
 - Einrichtung komplett über die Oberfläche (IP, Port, Geräteadresse, Kesseltyp)
