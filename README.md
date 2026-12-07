@@ -122,4 +122,4 @@ pytest
 
 ## Stand
 
-Version 0.5.2.
+Version 1.0.0. Läuft seit November 2026 an einem Hargassner Nano-PK (Heizkreis 2 vorgegeben von Home Assistant).
