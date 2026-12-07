@@ -1,6 +1,8 @@
 # Hargassner Modbus
 
-Home-Assistant-Integration für Hargassner-Pelletkessel (z. B. Nano-PK) über die Modbus-TCP-Schnittstelle der **Hargassner-Loxone-Erweiterung**. Home Assistant übernimmt dabei die Rolle des Loxone Miniservers: Werte lesen, Lebenszeichen senden und auf Wunsch die Vorlauftemperatur von Heizkreis 2 vorgeben.
+Home-Assistant-Integration für Hargassner-Pelletkessel (z. B. Nano-PK) über die Modbus-TCP-Schnittstelle der **Hargassner-Loxone-Erweiterung**. Sie passt auch für **Rennergy**-Pelletkessel, die baugleich mit Hargassner sind.
+
+Home Assistant übernimmt dabei die Rolle des Loxone Miniservers: Werte lesen, Lebenszeichen senden und auf Wunsch die Vorlauftemperatur eines oder beider Heizkreise vorgeben. Welche Heizkreise Home Assistant vorgibt, entscheidest du je Heizkreis selbst.
 
 Registerbelegung laut Hargassner-Anleitung „Zubehör Loxone“ V01.
 
@@ -13,9 +15,8 @@ Registerbelegung laut Hargassner-Anleitung „Zubehör Loxone“ V01.
 - Leistung, Lagerstand, Störungsnummer und „Störung“ als Ja/Nein
 - „Restwärme HK1/HK2“ als Ja/Nein, z. B. um Heizkörperventile offen zu halten
 - Optional Puffer oben/Mitte/unten und Boiler
-- **HK2 vorgeben**: Schalter und Sollwert. Nur wenn der Schalter an ist, schreibt Home Assistant die Vorlauftemperatur HK2 (Register 7000) alle 60 s und bei jeder Änderung. Nach der Einrichtung ist er **aus**.
+- **HK1 vorgeben / HK2 vorgeben**: je Heizkreis ein Schalter und ein Sollwert. Nur wenn der Schalter an ist, schreibt Home Assistant die Vorlauftemperatur dieses Heizkreises (HK1: Register 6999, HK2: Register 7000) alle 60 s und bei jeder Änderung. Nach der Einrichtung sind beide **aus**. Die Heizkreise sind unabhängig voneinander: einer, beide oder keiner.
 - Die Register für den Vorlauf-Soll lassen sich je Heizkreis unter *Konfigurieren* ändern (Standard wie in der Loxone-Vorlage „Hargassner Heizkesselsteuerung“: HK1 6999, HK2 7000; die Anleitung V01 nennt je eins weniger).
-- **HK1 vorgeben**: genauso für HK1 (Register 6999), eigener Schalter, ebenfalls **aus**. Beide Heizkreise sind unabhängig voneinander.
 
 > **HK1/HK2 vorgeben** wirkt nur, wenn der Heizkreis am Kessel auf „Loxone“ (externe Vorgabe) steht. Dann gilt die Heizkurve des Kessels für diesen Heizkreis nicht mehr: Home Assistant muss die Vorlauftemperatur selbst passend zur Außentemperatur vorgeben. Was der Kessel macht, wenn Home Assistant ausfällt (Lebenszeichen bleibt aus), bitte im Kesselmenü bzw. in der Hargassner-Anleitung zur Loxone-Schnittstelle prüfen.
 - **Vorlauf berechnen (Automatik)**: Heizkurve nach Außentemperatur plus Anhebung/Absenkung nach Raumbedarf, siehe unten
@@ -24,9 +25,9 @@ Registerbelegung laut Hargassner-Anleitung „Zubehör Loxone“ V01.
 
 ## Installation
 
-### Über HACS
+### Über den Marketplace (früher HACS)
 
-1. HACS → ⋮ → **Benutzerdefinierte Repositories**
+1. *Einstellungen → Marketplace* → ⋮ → **Benutzerdefinierte Repositories**
 2. URL `https://github.com/juergenschorb/hargassner-modbus`, Typ **Integration** → Hinzufügen
 3. „Hargassner Modbus“ suchen → Herunterladen
 4. Home Assistant neu starten
@@ -67,7 +68,7 @@ Je Heizkreis gibt es den Sensor **„Vorlauf HKx berechnet“** und den Schalter
 5. **Heizgrenze:** Ab der eingestellten gemittelten Außentemperatur (Standard 18 °C) gilt nur noch der Mindest-Vorlauf.
 6. Das Ergebnis wird auf ganze Grad gerundet und auf Mindest-/Höchstwert begrenzt.
 
-Die Attribute des Sensors zeigen Außentemperatur, Kurvenwert, Korrektur, maßgeblichen Raum und Grund, z. B. „EG Bad 1,2 K zu kalt“.
+Die Attribute des Sensors zeigen Außentemperatur, Kurvenwert, Korrektur, maßgeblichen Raum und Grund, z. B. „Bad 1,2 K zu kalt“.
 
 **Senden:** Ist „HKx Automatik“ an, wird der berechnete Wert statt „Vorlauf HKx Vorgabe“ gesendet, aber nur wenn auch **„HKx vorgeben“** an ist. Tipp: Erst nur den Sensor beobachten und mit dem Kesselwert vergleichen, dann einschalten.
 
@@ -86,14 +87,16 @@ logger:
 
 ## Umstellen von Loxone
 
-1. **Lesen:** Integration einrichten, „HK2 vorgeben“ bleibt aus. Werte mit dem Kesseldisplay vergleichen. Loxone regelt weiter.
-2. **Backup:** Home Assistant (bzw. Snapshot der VM) und die Loxone-Config sichern.
-3. **Umschalten:** In der Loxone Config den Aktor „Vorlauf Soll HK2“ (7000) und den Abruf von 6499 deaktivieren und in den Miniserver speichern. Dann **„Vorlauf HK2 Vorgabe“** setzen und **„HK2 vorgeben“** einschalten, innerhalb von 60 s.
-4. **Beobachten:** Die HK2-Solltemperatur am Kessel folgt der Vorgabe, es kommt keine Lebenszeichen-Störung.
-5. **Zurück:** „HK2 vorgeben“ aus, Loxone-Objekte wieder aktivieren.
-6. **HK1 (optional):** Später genauso mit „Vorlauf Soll HK1“ (6999) und **„HK1 vorgeben“**. Vorher am Kessel prüfen, dass HK1 auf „Loxone“ steht.
+Je Heizkreis, den Home Assistant vorgeben soll, gleich vorgehen. Man kann mit einem Heizkreis anfangen und den zweiten später nachziehen.
 
-**Nie Loxone und Home Assistant gleichzeitig schreiben lassen.**
+1. **Lesen:** Integration einrichten, „HKx vorgeben“ bleibt aus. Werte mit dem Kesseldisplay vergleichen. Loxone regelt weiter.
+2. **Backup:** Home Assistant (bzw. Snapshot der VM) und die Loxone-Config sichern.
+3. **Kessel prüfen:** Der Heizkreis muss am Kessel auf „Loxone“ (externe Vorgabe) stehen.
+4. **Umschalten:** In der Loxone Config den Aktor für die Vorlauf-Solltemperatur dieses Heizkreises (HK1: 6999, HK2: 7000) deaktivieren. Gibt Loxone danach keinen Heizkreis mehr vor, auch den Abruf des Lebenszeichens 6499 deaktivieren. In den Miniserver speichern. Dann in Home Assistant **„Vorlauf HKx Vorgabe“** setzen (oder „HKx Automatik“ einschalten) und **„HKx vorgeben“** einschalten, innerhalb von 60 s.
+5. **Beobachten:** Die Solltemperatur des Heizkreises am Kessel folgt der Vorgabe, es kommt keine Lebenszeichen-Störung.
+6. **Zurück:** „HKx vorgeben“ aus, Loxone-Objekte wieder aktivieren.
+
+**Nie Loxone und Home Assistant gleichzeitig denselben Heizkreis schreiben lassen.** Das Lebenszeichen darf nur eines der beiden Systeme abrufen, wenn der Kessel nur eine Modbus-Verbindung annimmt (sonst modbus-proxy verwenden).
 
 Die Vorgabe lässt sich von Automationen setzen, z. B. aus einer Heizkurve:
 
@@ -122,4 +125,4 @@ pytest
 
 ## Stand
 
-Version 1.0.0. Läuft seit November 2026 an einem Hargassner Nano-PK (Heizkreis 2 vorgegeben von Home Assistant).
+Version 1.0.1. Im Einsatz an einem Hargassner Nano-PK seit November 2026.

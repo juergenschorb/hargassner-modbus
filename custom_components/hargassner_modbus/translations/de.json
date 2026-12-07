@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Hargassner Kessel",
-        "description": "Modbus-TCP-Schnittstelle der Hargassner-Loxone-Erweiterung. Beim Einrichten wird nur gelesen; die Vorgabe für HK2 bleibt aus, bis du sie einschaltest.",
+        "description": "Modbus-TCP-Schnittstelle der Hargassner-Loxone-Erweiterung. Beim Einrichten wird nur gelesen; die Vorgabe für die Heizkreise bleibt aus, bis du sie einschaltest.",
         "data": {
           "host": "IP-Adresse",
           "port": "Port",
@@ -30,8 +30,8 @@
         "title": "Einstellungen",
         "menu_options": {
           "general": "Allgemein und Raumbedarf",
-          "hk1": "Heizkreis 1 (OG/DG)",
-          "hk2": "Heizkreis 2 (EG)"
+          "hk1": "Heizkreis 1",
+          "hk2": "Heizkreis 2"
         }
       },
       "general": {
@@ -70,7 +70,7 @@
           "ref_room": "Raumsoll der Heizkurve"
         },
         "data_description": {
-          "rooms": "Thermostate der Räume an HK1 (OG/DG) (Versatile Thermostat, Better Thermostat …). Jederzeit hinzufügen oder entfernen.",
+          "rooms": "Thermostate der Räume an HK1 (Versatile Thermostat, Better Thermostat …). Jederzeit hinzufügen oder entfernen.",
           "max": "Höher wird nie geschrieben, auch nicht von der Automatik.",
           "out_cold": "Zwischen den beiden Punkten wird gerade gerechnet, außerhalb verlängert.",
           "register": "Standard 6999 wie in der Loxone-Vorlage von Hargassner (Anleitung V01 nennt 6998). Nur ändern, wenn sicher ist, dass dein Kessel eine andere Adresse nutzt.",
@@ -96,7 +96,7 @@
           "ref_room": "Raumsoll der Heizkurve"
         },
         "data_description": {
-          "rooms": "Thermostate der Räume an HK2 (EG) (Versatile Thermostat, Better Thermostat …). Jederzeit hinzufügen oder entfernen.",
+          "rooms": "Thermostate der Räume an HK2 (Versatile Thermostat, Better Thermostat …). Jederzeit hinzufügen oder entfernen.",
           "max": "Höher wird nie geschrieben, auch nicht von der Automatik.",
           "out_cold": "Zwischen den beiden Punkten wird gerade gerechnet, außerhalb verlängert.",
           "register": "Standard 7000 wie in der Loxone-Vorlage von Hargassner (Anleitung V01 nennt 6999). Nur ändern, wenn sicher ist, dass dein Kessel eine andere Adresse nutzt.",
